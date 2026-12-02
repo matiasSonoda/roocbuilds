@@ -96,10 +96,23 @@
     transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.voteButton:hover {
+.voteButton:hover:not(:disabled) {
     background-color: #F3E8FF;
     border-color: #7C3AED;
     color: #7C3AED;
+}
+
+.voteButton:disabled {
+    cursor: default;
+}
+
+.voteButton[aria-busy='true'] {
+    opacity: 0.65;
+}
+
+.voteError {
+    color: #b91c1c;
+    font-size: 0.875rem;
 }
 
 /* Botón de Votar (Estado Activo / Verde Esmeralda) */

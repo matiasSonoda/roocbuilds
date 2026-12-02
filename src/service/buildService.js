@@ -1,4 +1,16 @@
 import { ENDPOINTS } from '../config/apiConfig';
+
+export async function voteBuild(id) {
+  const response = await fetch(ENDPOINTS.builds.vote(id), {
+    method: 'PATCH',
+  });
+
+  if (!response.ok) {
+    const error = new Error(`No se pudo registrar el voto (HTTP ${response.status}).`);
+    error.status = response.status;
+    throw error;
+  }
+}
 /*Aquí vive la comunicación con tu backend de Java.*/
 export const fetchBuildById = async (id) => {
   // Nota: ENDPOINTS.builds.getOne debería ser una función que acepte el ID, ej: ENDPOINTS.builds.getOne(id)
