@@ -4,7 +4,7 @@ export const ENDPOINTS = {
   builds: {
     getAll: `${API_BASE_URL}/v1/builds`, // GET
     getOne: (id) => `${API_BASE_URL}/v1/builds/${id}`, // GET
-    create: `${API_BASE_URL}/v1/builds`, // POST
+    create: `api.roocbuilds.com/api/v1/builds`, // POST
     vote: (id) => `${API_BASE_URL}/v1/builds/vote/${id}`, // PATCH
     delete: (id) => `${API_BASE_URL}/v1/builds/${id}`, // DELETE
   },
