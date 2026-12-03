@@ -23,7 +23,7 @@ export function BuildDetail() {
   const cleanHTML = sanitizeBuildContent(buildDetails.content);
 
   return (
-    <main>
+    <div className={styles.detailPage}>
       <article className={styles.articleWrapper}>
         {/* Usamos nuestro diccionario de rutas para el botón de volver */}
         <Link to={PATHS.HOME}>
@@ -49,6 +49,6 @@ export function BuildDetail() {
           dangerouslySetInnerHTML={{ __html: cleanHTML }} 
         />
       </article>
-    </main>
+    </div>
   );
 }
