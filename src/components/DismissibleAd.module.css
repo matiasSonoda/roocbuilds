@@ -4,8 +4,8 @@
     max-width: 800px;
     min-height: 100px;
     margin: 1.5rem auto;
-    background-color: #F8F5FF;
-    border: 1px solid #D8D0E5;
+    background-color: var(--secondary-soft);
+    border: 1px solid var(--border);
     border-radius: 8px;
     box-sizing: border-box;
     display: flex;
@@ -20,7 +20,7 @@
     background: transparent;
     border: none;
     font-size: 1.25rem;
-    color: #6F687A;
+    color: var(--muted);
     cursor: pointer;
     line-height: 1;
     padding: 2px 6px;
@@ -29,12 +29,12 @@
 }
 
 .closeButton:hover {
-    background-color: #E7E1EF;
-    color: #272236;
+    background-color: var(--border);
+    color: var(--text);
 }
 
 .adContent {
-    color: #8A8494;
+    color: var(--muted);
     font-size: 0.85rem;
     font-family: 'Inter', sans-serif;
 }

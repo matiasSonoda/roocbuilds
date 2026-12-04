@@ -1,3 +1,4 @@
+import { Button } from '../components/ui/Button';
 import { BuildCard } from '../components/builds/BuildCard';
 import { ClassFilter } from '../components/builds/ClassFilter';
 import { Banner } from '../components/layouts/Banner.jsx'
@@ -42,26 +43,26 @@ export function Home() {
 
       {filteredBuilds.length > itemsPerPage && (
         <div className={styles['pagination']}>
-          <button
-            className={styles['pagination-button']}
+          <Button
+            variant="secondary"
             onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
             disabled={safeCurrentPage === 1}
           >
             Previous
-          </button>
+          </Button>
           {/* Aca tambien se aplico la tipografia e cuerpo (Inter) */}
           <span className={`${styles['pagination-info']} ${styles['textoCuerpo']}`}></span>
           <span className={styles['pagination-info']}>
             Page {safeCurrentPage} of {totalPages}
           </span>
 
-          <button
-            className={styles['pagination-button']}
+          <Button
+            variant="secondary"
             onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
             disabled={safeCurrentPage === totalPages}
           >
             Next
-          </button>
+          </Button>
         </div>
       )}
     </main>

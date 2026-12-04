@@ -15,10 +15,10 @@
 	padding: 2rem;
 	display: grid;
 	gap: 1.25rem;
-	background: #FFFFFF;
-	border: 1px solid #393044;
+	background: var(--surface);
+	border: 1px solid var(--control-border);
 	border-radius: 12px;
-	color: #272236;
+	color: var(--text);
 	font-family: 'Outfit', sans-serif;
 	font-weight: 600;
 }
@@ -29,8 +29,8 @@
     gap: 20px;
     width: 100%;
     padding: 15px;
-    background-color: #FFFFFF;
-    border: 1.5px solid #D8D0E5;
+    background-color: var(--surface);
+    border: 1.5px solid var(--border);
     border-radius: 8px;
     margin-bottom: 20px;
     font-family: 'Inter', sans-serif;
@@ -54,7 +54,7 @@ label, input, textarea, select {
 }
 
 .label {
-	color: #272236;
+	color: var(--text);
 	font-weight: 600;
 }
 
@@ -63,28 +63,26 @@ label, input, textarea, select {
 .menuSelect {
 	min-height: 2.5rem;
 	padding: 0.5rem 0.75rem;
-	border: 1px solid #5b4d6b;
+	border: 1px solid var(--control-border);
 	border-radius: 6px;
-	background: #FFFFFF;
-	color: #272236;
+	background: var(--surface);
+	color: var(--text);
 }
 
 .select:focus,
 .menuSelect:focus {
-	outline: none;
-	background: #7C3AED;
-	color: #FFF;
+	border-color: var(--accent-ink);
 }
 
 .select option,
 .menuSelect option {
-	background: #FFF;
-	color: #272236;
+	background: var(--surface);
+	color: var(--text);
 }
 
 
 .errorText {
-	color: #272236;
+	color: var(--error);
 	font-size: 0.875rem;
 }
 
@@ -93,10 +91,10 @@ label, input, textarea, select {
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	padding: 0.75rem;
-	border: 1px solid #393044;
+	border: 1px solid var(--control-border);
 	border-bottom: 0;
 	border-radius: 8px 8px 0 0;
-	background: #F7F5FA;
+	background: var(--secondary-soft);
 }
 
 .menuGroup {
@@ -106,38 +104,22 @@ label, input, textarea, select {
 	align-items: center;
 }
 
-.menuButton {
-	min-height: 2.25rem;
-	padding: 0.4rem 0.7rem;
-	border: 1px solid #393044;
-	border-radius: 5px;
-	background: #F7F5FA;
-	color: #272236;
-	cursor: pointer;
-}
-
-.menuButton:hover,
-.menuButton:global(.active) {
-	background: #7C3AED;
-	color: #FFF;
-}
-
-.submitButton:hover {
-	background: #fff;
-    color: #223628;
-}
-
 .hiddenInput {
 	display: none;
+}
+
+.editorWrapper:focus-within {
+	outline: 3px solid var(--accent-ink);
+	outline-offset: 2px;
 }
 
 .editorWrapper {
 	min-height: 18rem;
 	padding: 1rem;
-	border: 1px solid #393044;
+	border: 1px solid var(--control-border);
 	border-radius: 0 0 8px 8px;
-	background: #fff;
-	color: #223628;
+	background: var(--surface);
+	color: var(--text);
 }
 
 .editorArea {
@@ -181,17 +163,6 @@ label, input, textarea, select {
 
 .editorArea :global(.ProseMirror li:has(> p[style*="text-align: justify"])) {
 	text-align: justify;
-}
-
-.submitButton {
-	min-height: 2.75rem;
-	padding: 0.6rem 1rem;
-	border: 1px solid #7C3AED;
-	border-radius: 6px;
-	background: #7C3AED;
-	color: #FFFFFF;
-	font-weight: 700;
-	cursor: pointer;
 }
 
 @media (max-width: 640px) {

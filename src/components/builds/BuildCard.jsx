@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Button } from '../ui/Button';
 import { voteBuild } from '../../service/buildService';
 import styles from './BuildCard.module.css';
 
@@ -49,25 +49,23 @@ export function BuildCard({ build }) {
       <h3 className={styles.cardTitle}>{build.title}</h3>
       <p className={styles.cardDescription}>{build.description}</p>
 
-      <div className={styles.cardDivider} />
-
       <div className={styles.cardFooter}>
-        {/* Botón de votar interactivo */}
-        <button
-          type="button"
+        <div className={styles.cardDivider} />
+        <Button
+          variant="secondary"
           onClick={handleVoteClick}
           disabled={isVoting || hasVoted}
           aria-label={hasVoted ? 'Voto registrado' : 'Votar esta build'}
           aria-busy={isVoting}
-          className={`${styles.voteButton} ${hasVoted ? styles.votedActive : ''}`}
+          className={hasVoted ? styles.votedActive : undefined}
         >
           <span>▲</span>
           <span aria-live="polite">{isVoting ? 'Voting...' : `${votesCount} Votes`}</span>
-        </button>
+        </Button>
 
-        <Link className={styles.cardLink} to={`/build/${build.id}`}>
-          See the complete Guide →
-        </Link>
+        <Button variant="secondary" className={styles.cardLink} to={`/build/${build.id}`}>
+          See the complete Guide
+        </Button>
       </div>
       {voteError && <p className={styles.voteError} role="alert">{voteError}</p>}
     </article>

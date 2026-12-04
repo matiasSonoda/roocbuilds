@@ -1,3 +1,31 @@
+:root {
+  --text: #130103;
+  --background: #fef1f2;
+  --primary: #f6465a;
+  --secondary: #f8a56d;
+  --accent: #628af9;
+
+  --surface: color-mix(in srgb, var(--background) 94%, var(--secondary));
+  --secondary-soft: color-mix(in srgb, var(--secondary) 25%, var(--background));
+  --muted: color-mix(in srgb, var(--text) 75%, var(--background));
+  --border: color-mix(in srgb, var(--text) 22%, var(--background));
+  --control-border: color-mix(in srgb, var(--text) 55%, var(--background));
+  --accent-ink: color-mix(in srgb, var(--accent) 60%, var(--text));
+  --error: color-mix(in srgb, var(--primary) 60%, var(--text));
+  --shadow: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+  accent-color: var(--accent);
+}
+
+a {
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
 /* =========================================
   Modern CSS Reset para React / Vite
    ========================================= */
@@ -47,7 +75,7 @@ html, body, #root {
   min-height: 100vh;
   min-height: 100dvh; /* Soporte moderno para móviles */
   overflow-x: hidden; /* Único agregado para evitar el scroll lateral */
-  background-color: #ebe9ee;
+  background-color: var(--background);
 }
 
 body {
@@ -60,7 +88,7 @@ body {
 }
 
 .tiptap p.is-editor-empty:first-child::before {
-  color: #8a8494;
+  color: var(--muted);
   content: attr(data-placeholder);
   float: left;
   height: 0;
@@ -79,7 +107,7 @@ body {
 
 .content-wrapper {
   width: 100%;
-  background: #ebe9ee;
+  background: var(--background);
   flex-direction: column;
   display: flex;
   align-items: center;
@@ -88,9 +116,9 @@ body {
 
 .site-footer {
   padding: 1rem 1.25rem;
-  border-top: 0.2rem solid #DDD6FE;
-  background: #FFFFFF;
-  color: #6F687Aff;
+  border-top: 0.2rem solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
   text-align: center;
   width: 100%;
 }

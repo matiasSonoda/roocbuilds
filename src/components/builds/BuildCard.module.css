@@ -7,10 +7,10 @@
   min-width: 260px;
   max-width: 100%;
   padding: 1.25rem;
-  border: 1.5px solid #D8D0E5;
+  border: 1.5px solid var(--border);
   border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  background: var(--surface);
+  box-shadow: 0 6px 16px var(--shadow);
 }
 
 .cardTopRow {
@@ -30,7 +30,7 @@
 .cardTag {
   font-size: 0.72rem;
   line-height: 1;
-  color: #7c3aed;
+  color: var(--accent-ink);
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -38,7 +38,7 @@
 
 .cardDate {
   font-size: 0.72rem;
-  color: #6b7280;
+  color: var(--muted);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -46,94 +46,48 @@
 .cardTitle {
   margin: 0;
   font-size: 1.2rem;
-  color: #111827;
+  color: var(--text);
   line-height: 1.3;
 }
 
 .cardDescription {
   margin: 0;
-  color: #4b5563;
+  color: var(--text);
   line-height: 1.6;
 }
 
 .cardDivider {
   width: 100%;
   height: 1px;
-  background: #E5E7EB;
+  background: var(--border);
   margin: 0.25rem 0;
 }
 
 .cardFooter {
+  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-top: auto;
-}
-
-.cardVotes {
-  font-size: 0.75rem;
-  color: #1f2937;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-/* Botón de Votar (Estado Neutro) */
-.voteButton {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    background-color: #F8F7FA;
-    border: 1.5px solid #D8D0E5;
-    border-radius: 6px;
-    color: #6F687A;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.voteButton:hover:not(:disabled) {
-    background-color: #F3E8FF;
-    border-color: #7C3AED;
-    color: #7C3AED;
-}
-
-.voteButton:disabled {
-    cursor: default;
-}
-
-.voteButton[aria-busy='true'] {
-    opacity: 0.65;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .voteError {
-    color: #b91c1c;
+    color: var(--error);
     font-size: 0.875rem;
 }
 
-/* Botón de Votar (Estado Activo / Verde Esmeralda) */
-.votedActive {
-    background-color: #E6F4EA !important;
-    border-color: #137333 !important;
-    color: #137333 !important;
+.cardFooter .votedActive:disabled {
+  background: var(--accent);
+  border-color: var(--accent-ink);
+  color: var(--text);
+  opacity: 1;
 }
 
-.votedActive:hover {
-    background-color: #CEEAD6 !important;
-}
-.cardLink {
-  color: #2563eb;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.8rem;
-}
-
-.cardLink:hover {
-  text-decoration: underline;
+@media (max-width: 480px) {
+  .cardLink {
+    width: 100%;
+  }
 }
 
 .card {

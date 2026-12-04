@@ -1,3 +1,4 @@
+import { Button } from '../ui/Button';
 import { useRef, useState } from 'react';
 import { uploadBuildImage } from './imageService';
 import styles from '../CreateBuildForm.module.css';
@@ -63,13 +64,13 @@ export function EditorMenuBar({ editor }) {
       </div>
 
       <div className={styles.menuGroup}>
-        <button className={styles.menuButton} type="button" onClick={() => editor.chain().focus().toggleBold().run()}><b>B</b></button>
-        <button className={styles.menuButton} type="button" onClick={() => editor.chain().focus().toggleItalic().run()}><i>I</i></button>
+        <Button variant="secondary" onClick={() => editor.chain().focus().toggleBold().run()}><b>B</b></Button>
+        <Button variant="secondary" onClick={() => editor.chain().focus().toggleItalic().run()}><i>I</i></Button>
       </div>
 
       <div className={styles.menuGroup}>
-        <button className={styles.menuButton} type="button" onClick={() => editor.chain().focus().toggleBulletList().run()}>• List</button>
-        <button className={styles.menuButton} type="button" onClick={() => editor.chain().focus().toggleOrderedList().run()}>1. List</button>
+        <Button variant="secondary" onClick={() => editor.chain().focus().toggleBulletList().run()}>• List</Button>
+        <Button variant="secondary" onClick={() => editor.chain().focus().toggleOrderedList().run()}>1. List</Button>
       </div>
 
       <div className={styles.menuGroup}>
@@ -81,17 +82,15 @@ export function EditorMenuBar({ editor }) {
           onChange={handleImageUpload}
           aria-label="Choose an image to upload"
         />
-        <button
-          className={styles.menuButton}
-          type="button"
+        <Button variant="secondary"
           onClick={() => fileInputRef.current?.click()}
           disabled={isUploading}
         >
           {isUploading ? '⏳ Subiendo...' : '🖼 Upload Image'}
-        </button>
-        <button className={styles.menuButton} type="button" onClick={handleYoutubeInsert}>
+        </Button>
+        <Button variant="secondary" onClick={handleYoutubeInsert}>
           ▶ Insert YouTube video
-        </button>
+        </Button>
       </div>
       {actionError && <span className={styles.errorText} role="alert">{actionError}</span>}
     </div>

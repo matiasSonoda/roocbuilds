@@ -1,3 +1,4 @@
+import { Button } from '../ui/Button';
 import { useState, useRef, useEffect } from 'react';
 import styles from './ClassFilter.module.css';
 
@@ -28,7 +29,7 @@ export function ClassFilter({
   }, []);
 
   const classes = [
-    { value: 'all', label: 'Todas las Clases' },
+    { value: 'all', label: 'All Class' },
     { value: 'Lord Knight', label: 'Lord Knight' },
     { value: 'Paladin', label: 'Paladin' },
     { value: 'Sniper', label: 'Sniper' },
@@ -44,7 +45,7 @@ export function ClassFilter({
   ];
 
   const types = [
-    { value: 'all', label: 'PvE y PvP' },
+    { value: 'all', label: 'All Type' },
     { value: 'PVE', label: 'PvE (MVP)' },
     { value: 'PVP', label: 'PvP (Player vs Player)' },
     { value: 'WOE', label: 'WOE (War of Emperium)' }
@@ -58,17 +59,18 @@ export function ClassFilter({
       
       {/* BOTÓN DESPLEGABLE DE CLASE */}
       <div className={styles.dropdownWrapper} ref={classRef}>
-        <button 
-          type="button"
+        <Button
+          variant="secondary"
           className={styles.dropdownButton}
+          aria-expanded={isClassOpen}
           onClick={() => setIsClassOpen(!isClassOpen)}
         >
-          <div className={styles.buttonTextContent}>
+          <span className={styles.buttonTextContent}>
             <span className={styles.buttonCategory}>Job Class</span>
             <span className={styles.buttonValue}>{currentClassLabel}</span>
-          </div>
+          </span>
           <span className={`${styles.arrow} ${isClassOpen ? styles.arrowOpen : ''}`}>▼</span>
-        </button>
+        </Button>
 
         {isClassOpen && (
           <div className={styles.dropdownMenu}>
@@ -91,17 +93,18 @@ export function ClassFilter({
 
       {/* BOTÓN DESPLEGABLE DE TIPO */}
       <div className={styles.dropdownWrapper} ref={typeRef}>
-        <button 
-          type="button"
+        <Button
+          variant="secondary"
           className={styles.dropdownButton}
+          aria-expanded={isTypeOpen}
           onClick={() => setIsTypeOpen(!isTypeOpen)}
         >
-          <div className={styles.buttonTextContent}>
-            <span className={styles.buttonCategory}>Tipo</span>
+          <span className={styles.buttonTextContent}>
+            <span className={styles.buttonCategory}>Type</span>
             <span className={styles.buttonValue}>{currentTypeLabel}</span>
-          </div>
+          </span>
           <span className={`${styles.arrow} ${isTypeOpen ? styles.arrowOpen : ''}`}>▼</span>
-        </button>
+        </Button>
 
         {isTypeOpen && (
           <div className={styles.dropdownMenu}>

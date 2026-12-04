@@ -4,8 +4,8 @@
     gap: 20px;
     width: 100%;
     padding: 15px;
-    background-color: #FFFFFF;
-    border: 1.5px solid #D8D0E5;
+    background-color: var(--surface);
+    border: 1.5px solid var(--border);
     border-radius: 8px;
     margin-bottom: 20px;
     font-family: 'Inter', sans-serif;
@@ -19,24 +19,10 @@
 }
 
 /* El botón principal que muestra "Clase" arriba y el valor abajo */
-.dropdownButton {
+.dropdownWrapper .dropdownButton {
     width: 100%;
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 10px 14px;
-    background-color: #FFFFFF;
-    border: 1.5px solid #D8D0E5;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: 'Inter', sans-serif;
     text-align: left;
-    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.dropdownButton:hover {
-    border-color: #7C3AED;
-    background-color: #FAFAFC;
 }
 
 /* Contenedor de los dos textos internos */
@@ -49,7 +35,7 @@
 /* El mini texto de arriba ("Clase" / "Tipo") */
 .buttonCategory {
     font-size: 0.75rem;
-    color: #6F687A;
+    color: var(--muted);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -58,14 +44,14 @@
 /* El texto de abajo con la selección actual */
 .buttonValue {
     font-size: 0.95rem;
-    color: #272236;
+    color: var(--text);
     font-weight: 600;
 }
 
 /* Flechita con animación */
 .arrow {
     font-size: 0.75rem;
-    color: #6F687A;
+    color: var(--muted);
     transition: transform 0.2s ease;
     margin-left: 10px;
 }
@@ -81,10 +67,10 @@
     left: 0;
     width: 100%;
     min-width: 240px;
-    background-color: #FFFFFF;
-    border: 1.5px solid #D8D0E5;
+    background-color: var(--surface);
+    border: 1.5px solid var(--border);
     border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(39, 34, 54, 0.08);
+    box-shadow: 0 4px 16px var(--shadow);
     z-index: 100;
     display: flex;
     flex-direction: column;
@@ -102,21 +88,21 @@
     border-radius: 6px;
     cursor: pointer;
     font-family: 'Inter', sans-serif;
-    color: #272236;
+    color: var(--text);
     font-size: 0.9rem;
     font-weight: 500;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .dropdownItem:hover {
-    background-color: #F3E8FF;
-    color: #7C3AED;
+    background-color: var(--secondary-soft);
+    color: var(--text);
 }
 
 /* Opción activa/seleccionada */
 .activeItem {
-    background-color: #F3E8FF;
-    color: #7C3AED;
+    background-color: var(--accent);
+    color: var(--text);
     font-weight: 600;
 }
 @media (max-width: 768px) {

@@ -1,3 +1,4 @@
+import { Button } from '../ui/Button';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { createBuild } from '../../service/buildService';
@@ -63,12 +64,9 @@ export function CreateBuildForm() {
           {errors.root.server.message}
         </p>
       )}
-      <button 
-        className={styles.submitButton} 
-        type="submit"
-        disabled={isSubmitting}>
+      <Button type="submit" disabled={isSubmitting}>
         Publish Build
-      </button>
+      </Button>
     </form>
   );
 }

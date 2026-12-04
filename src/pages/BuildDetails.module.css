@@ -20,11 +20,11 @@
 .headerWrapper{
     display: flex;
     flex-direction: column;
-    background-color: #FFF;
+    background-color: var(--surface);
     width: 100%;
     padding: 1.5rem;
     box-sizing: border-box;
-    border: 1px solid #D8D0E5;
+    border: 1px solid var(--border);
 }
 
 .headerMetaData{
@@ -41,13 +41,13 @@
 }
 
 .tiptapContent{
-    background-color: #FFF;
+    background-color: var(--surface);
     display: flex;
     flex-direction: column;
     width: 100%;
     padding: 1.5rem;
     box-sizing: border-box;
-    border: 1px solid #D8D0E5;
+    border: 1px solid var(--border);
 }
 
 .tiptapContent ul,
