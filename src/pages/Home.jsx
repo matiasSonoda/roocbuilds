@@ -6,17 +6,23 @@ import { Banner } from '../components/layouts/Banner';
 import { useHome } from '../hooks/useHome';
 import styles from './Home.module.css';
 
+const languageCodes = { English: 'en', Portuguese: 'pt', Spanish: 'es' };
+
 export function Home() {
   const { data, error, isLoading, goToPage, reload } = useHome();
   const [selectedClass, setSelectedClass] = useState('all');
   const [selectedType, setSelectedType] = useState('all');
+  const [selectedLanguage, setSelectedLanguage] = useState('all');
 
   const { number = 0, totalPages = 0, totalElements = 0 } = data?.page ?? {};
   const hasPrevious = number > 0;
   const hasNext = number + 1 < totalPages;
   const builds = data?.content.filter((build) =>
     (selectedClass === 'all' || build.jobClass === selectedClass) &&
-    (selectedType === 'all' || build.buildType === selectedType),
+    (selectedType === 'all' || build.buildType === selectedType) &&
+    (selectedLanguage === 'all' ||
+      build.language === selectedLanguage ||
+      build.language === languageCodes[selectedLanguage]),
   ) ?? [];
 
   return (
@@ -31,6 +37,8 @@ export function Home() {
             onClassChange={setSelectedClass}
             selectedType={selectedType}
             onTypeChange={setSelectedType}
+            selectedLanguage={selectedLanguage}
+            onLanguageChange={setSelectedLanguage}
           />
         </>
       )}

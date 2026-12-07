@@ -6,13 +6,17 @@ export function ClassFilter({
   selectedClass, 
   onClassChange, 
   selectedType, 
-  onTypeChange 
+  onTypeChange,
+  selectedLanguage = 'all',
+  onLanguageChange
 }) {
   const [isClassOpen, setIsClassOpen] = useState(false);
   const [isTypeOpen, setIsTypeOpen] = useState(false);
+  const [isLanguageOpen, setIsLanguageOpen] = useState(false);
 
   const classRef = useRef(null);
   const typeRef = useRef(null);
+  const languageRef = useRef(null);
 
   // Cierra los menús si haces clic fuera de ellos
   useEffect(() => {
@@ -22,6 +26,9 @@ export function ClassFilter({
       }
       if (typeRef.current && !typeRef.current.contains(event.target)) {
         setIsTypeOpen(false);
+      }
+      if (languageRef.current && !languageRef.current.contains(event.target)) {
+        setIsLanguageOpen(false);
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
@@ -51,8 +58,16 @@ export function ClassFilter({
     { value: 'WOE', label: 'WOE (War of Emperium)' }
   ];
 
+  const LANGUAGE = [
+    {value:'all', label: 'All Languages'},
+    {value: 'English', label: 'English'},
+    {value: 'Portuguese', label: 'Portuguese'},
+    {value: 'Spanish', label: 'Spanish'}
+  ]
+
   const currentClassLabel = classes.find(c => c.value === selectedClass)?.label || 'All Classes';
   const currentTypeLabel = types.find(t => t.value === selectedType)?.label || 'PvE & PvP';
+  const currentLanguageLabel = LANGUAGE.find(l => l.value === selectedLanguage)?.label || 'All Languages';
 
   return (
     <section className={styles.filterContainer}>
@@ -119,6 +134,39 @@ export function ClassFilter({
                 }}
               >
                 {t.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className={styles.dropdownWrapper} ref={languageRef}>
+        <Button
+          variant="secondary"
+          className={styles.dropdownButton}
+          aria-expanded={isLanguageOpen}
+          onClick={() => setIsLanguageOpen(!isLanguageOpen)}
+        >
+          <span className={styles.buttonTextContent}>
+            <span className={styles.buttonCategory}>Language</span>
+            <span className={styles.buttonValue}>{currentLanguageLabel}</span>
+          </span>
+          <span className={`${styles.arrow} ${isLanguageOpen ? styles.arrowOpen : ''}`}>▼</span>
+        </Button>
+
+        {isLanguageOpen && (
+          <div className={styles.dropdownMenu}>
+            {LANGUAGE.map((l) => (
+              <button
+                key={l.value}
+                type="button"
+                className={`${styles.dropdownItem} ${selectedLanguage === l.value ? styles.activeItem : ''}`}
+                onClick={() => {
+                  onLanguageChange(l.value);
+                  setIsLanguageOpen(false);
+                }}
+              >
+                {l.label}
               </button>
             ))}
           </div>
