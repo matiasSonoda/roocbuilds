@@ -34,12 +34,12 @@ export function BuildDetail() {
           <div className={styles.headerMetaData}>
             <h1 className={styles.title}>{buildDetails.title}</h1>
             <div className={styles.metaRow}>
-            <span className={styles.metaData}><strong>Clase:</strong> <span>{buildDetails.jobClass}</span></span>
-            <span className={styles.metaData}><strong>Tipo:</strong> <span>{buildDetails.buildType}</span></span>
+            <span className={styles.metaData}><strong>Class:</strong> <span>{buildDetails.jobClass}</span></span>
+            <span className={styles.metaData}><strong>Type:</strong> <span>{buildDetails.buildType}</span></span>
             </div>
             <div className={styles.metaRow}>
-            <span className={styles.metaData}><strong>Autor:</strong> {buildDetails.author}</span>
-            <span className={styles.metaData}><strong>Publicado:</strong> {buildDetails.createdAt}</span>
+            <span className={styles.metaData}><strong>Author:</strong> {buildDetails.author}</span>
+            <span className={styles.metaData}><strong>Published:</strong> {buildDetails.createdAt}</span>
             </div>
           </div>
         </header>

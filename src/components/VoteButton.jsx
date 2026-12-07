@@ -20,7 +20,7 @@ export function VoteButton({ initialVotes = 0, onVoteChange }) {
     <button 
         onClick={handleVoteClick} 
         className={`${styles.voteButton} ${hasVoted ? styles.voted : ''}`}
-        aria-label="Votar build"
+        aria-label="Vote for this build"
     >
         <svg 
         className={styles.voteIcon} 

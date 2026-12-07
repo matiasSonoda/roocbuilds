@@ -10,12 +10,12 @@ export async function uploadBuildImage(file) {
   });
 
   if (!response.ok) {
-    throw new Error(`No se pudo subir la imagen (HTTP ${response.status}).`);
+    throw new Error(`Could not upload the image (HTTP ${response.status}).`);
   }
 
   const data = await response.json();
   if (typeof data.publicUrl !== 'string' || data.publicUrl.length === 0) {
-    throw new Error('El servidor no devolvió una URL válida para la imagen.');
+    throw new Error('The server did not return a valid image URL.');
   }
 
   return data.publicUrl;

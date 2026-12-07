@@ -6,7 +6,7 @@ export async function voteBuild(id) {
   });
 
   if (!response.ok) {
-    const error = new Error(`No se pudo registrar el voto (HTTP ${response.status}).`);
+    const error = new Error(`Could not submit the vote (HTTP ${response.status}).`);
     error.status = response.status;
     throw error;
   }
@@ -34,7 +34,7 @@ export async function createBuild(buildData) {
 
   if (!response.ok) {
     throw new Error(
-      `No se pudo publicar la build (HTTP ${response.status}).`
+      `Could not publish the build (HTTP ${response.status}).`
     );
   }
 }

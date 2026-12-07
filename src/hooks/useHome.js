@@ -1,41 +1,48 @@
-import { useState, useEffect } from "react";
-import { fetchGetAllBuildCharacters } from "../service/homeService";
-export const useHome = () => {
-    const [build, setBuild] = useState([]);
-    const [selectedClass, setSelectedClass] = useState('all');
-    const [selectedType, setSelectedType] = useState('all');
-    const [currentPage, setCurrentPage] = useState(1);
-    const itemsPerPage = 6;
+import { useEffect, useState } from 'react';
+import { getAllBuildCharacter } from '../service/homeService';
 
-    const filteredBuilds = build.filter((build) => {
-        const matchClass = selectedClass === 'all' || build.jobClass === selectedClass;
-        const matchType = selectedType === 'all' || build.buildType === selectedType;
-        return matchClass && matchType;
-    });
+export function useHome() {
+  const [request, setRequest] = useState({ page: 0 });
+  const [result, setResult] = useState(null);
+  const isLoading = result?.request !== request;
+  const page = result?.data ?? null;
+  const error = isLoading ? null : result?.error;
 
-    const totalPages = Math.max(1, Math.ceil(filteredBuilds.length / itemsPerPage));
-    const safeCurrentPage = Math.min(currentPage, totalPages);
-    const paginatedBuilds = filteredBuilds.slice(
-        (safeCurrentPage - 1) * itemsPerPage,
-        safeCurrentPage * itemsPerPage
-    );
-    useEffect(() => {
-      setCurrentPage(1);
-    }, [selectedClass, selectedType]);
-    
-    useEffect(() => {
-      if (currentPage > totalPages) {
-        setCurrentPage(totalPages);
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadPage() {
+      try {
+        let data = await getAllBuildCharacter(request.page, controller.signal);
+        const lastPage = Math.max(0, data.totalPages - 1);
+        if (request.page > lastPage && !controller.signal.aborted) {
+          data = await getAllBuildCharacter(lastPage, controller.signal);
+        }
+
+        if (!controller.signal.aborted) {
+          setResult({ request, data });
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setResult({ request, error });
+        }
       }
-    }, [currentPage, totalPages]);
-    
-    useEffect(() => {
-      fetchGetAllBuildCharacters().then((data) => {
-        setBuild(data);
-      });
-    },[])
+    }
 
-    return {itemsPerPage,filteredBuilds,selectedClass,setCurrentPage,setSelectedClass,selectedType,setSelectedType,totalPages,safeCurrentPage,paginatedBuilds}
+    loadPage();
+    return () => controller.abort();
+  }, [request]);
 
-    
+  function goToPage(index) {
+    if (isLoading || !page || index < 0 || index >= page.totalPages || index === page.number) return;
+    setRequest((pending) => pending === request ? { page: index } : pending);
+  }
+
+  function reload() {
+    setRequest((pending) => ({
+      page: pending === request ? page?.number ?? request.page : pending.page,
+    }));
+  }
+
+  return { page, error, isLoading, goToPage, reload };
 }

@@ -1,71 +1,77 @@
+import { useState } from 'react';
 import { Button } from '../components/ui/Button';
 import { BuildCard } from '../components/builds/BuildCard';
 import { ClassFilter } from '../components/builds/ClassFilter';
-import { Banner } from '../components/layouts/Banner.jsx'
+import { Banner } from '../components/layouts/Banner';
+import { useHome } from '../hooks/useHome';
 import styles from './Home.module.css';
-import { useHome } from '../hooks/useHome.js';
 
 export function Home() {
-  
-  const {itemsPerPage,
-    filteredBuilds,
-    selectedClass,
-    setCurrentPage,
-    setSelectedClass,
-    selectedType,
-    setSelectedType,
-    totalPages,
-    safeCurrentPage,
-    paginatedBuilds} = useHome();
+  const { page, error, isLoading, goToPage, reload } = useHome();
+  const [selectedClass, setSelectedClass] = useState('all');
+  const [selectedType, setSelectedType] = useState('all');
+
+  const builds = page?.content.filter((build) =>
+    (selectedClass === 'all' || build.jobClass === selectedClass) &&
+    (selectedType === 'all' || build.buildType === selectedType),
+  ) ?? [];
 
   return (
     <main className={styles['home-container']}>
       <Banner />
-      
-      <ClassFilter
-        selectedClass={selectedClass}
-        onClassChange={setSelectedClass}
-        selectedType={selectedType}
-        onTypeChange={setSelectedType}
-      />
 
-      <section className={styles['build-list']}>
-        {filteredBuilds.length > 0 ? (
-          paginatedBuilds.map((build) => (
-            <BuildCard key={build.id} build={build} />
-          ))
-        ) : ( /* Aca aplique la tipografia de cuerpo (Inter) */
-          <p className={`${styles['empty-state']} ${styles['textoCuerpo']}`}>
-            No builds were found for this combination. Be the first to create one!
+      {page?.totalElements > 0 && (
+        <>
+          <p>Filter builds on this page only</p>
+          <ClassFilter
+            selectedClass={selectedClass}
+            onClassChange={setSelectedClass}
+            selectedType={selectedType}
+            onTypeChange={setSelectedType}
+          />
+        </>
+      )}
+
+      {isLoading && <p role="status">Loading builds…</p>}
+      {error && (
+        <div>
+          <p role="alert">{error.message}</p>
+          <Button onClick={reload}>Retry</Button>
+        </div>
+      )}
+
+      <section className={styles['build-list']} aria-busy={isLoading}>
+        {builds.map((build) => (
+          <BuildCard key={build.id} build={build} onVote={reload} />
+        ))}
+        {!isLoading && page && builds.length === 0 && (
+          <p className={styles['empty-state']}>
+            {page.totalElements === 0
+              ? 'No builds have been published yet.'
+              : 'No builds on this page match your filters.'}
           </p>
         )}
       </section>
 
-      {filteredBuilds.length > itemsPerPage && (
-        <div className={styles['pagination']}>
-          <Button
-            variant="secondary"
-            onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-            disabled={safeCurrentPage === 1}
-          >
+      {page?.totalPages > 0 && (
+        <nav className={styles.pagination} aria-label="Build pagination">
+          <Button variant="secondary" disabled={isLoading || page.first} onClick={() => goToPage(0)}>
+            First
+          </Button>
+          <Button variant="secondary" disabled={isLoading || page.first} onClick={() => goToPage(page.number - 1)}>
             Previous
           </Button>
-          {/* Aca tambien se aplico la tipografia e cuerpo (Inter) */}
-          <span className={`${styles['pagination-info']} ${styles['textoCuerpo']}`}></span>
           <span className={styles['pagination-info']}>
-            Page {safeCurrentPage} of {totalPages}
+            Page {page.number + 1} of {page.totalPages} · {page.totalElements} builds
           </span>
-
-          <Button
-            variant="secondary"
-            onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
-            disabled={safeCurrentPage === totalPages}
-          >
+          <Button variant="secondary" disabled={isLoading || page.last} onClick={() => goToPage(page.number + 1)}>
             Next
           </Button>
-        </div>
+          <Button variant="secondary" disabled={isLoading || page.last} onClick={() => goToPage(page.totalPages - 1)}>
+            Last
+          </Button>
+        </nav>
       )}
     </main>
   );
 }
-/* Banner y Filtros: Renderiza la cabecera y el componente filtrado, pasandoles los estados y funciones para modificarlos. Lista de Builds: Muestra un contenedor con las tarjetas renderizadas ( .map() ). Controles de Paginacion: Renderiza los botones anterior y siguiente junto con el texto de la pag actual solo si la cantidad de builds supera el limite por pag (itemsPerPage) */

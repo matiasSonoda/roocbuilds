@@ -22,7 +22,7 @@ export function EditorMenuBar({ editor }) {
       const imageUrl = await uploadBuildImage(file);
       editor.chain().focus().setImage({ src: imageUrl }).run();
     } catch (error) {
-      setActionError(error instanceof Error ? error.message : 'Hubo un problema subiendo la imagen.');
+      setActionError(error instanceof Error ? error.message : 'Could not upload the image.');
     } finally {
       setIsUploading(false);
       input.value = '';
@@ -30,13 +30,13 @@ export function EditorMenuBar({ editor }) {
   };
 
   const handleYoutubeInsert = () => {
-    const videoUrl = window.prompt('Ingresa la URL del video de YouTube:');
+    const videoUrl = window.prompt('Enter the YouTube video URL:');
     if (!videoUrl?.trim()) return;
 
     setActionError('');
     const inserted = editor.chain().focus().setYoutubeVideo({ src: videoUrl.trim() }).run();
     if (!inserted) {
-      setActionError('La URL ingresada no corresponde a un video de YouTube válido.');
+      setActionError('Enter a valid YouTube video URL.');
     }
   };
 
@@ -86,7 +86,7 @@ export function EditorMenuBar({ editor }) {
           onClick={() => fileInputRef.current?.click()}
           disabled={isUploading}
         >
-          {isUploading ? '⏳ Subiendo...' : '🖼 Upload Image'}
+          {isUploading ? '⏳ Uploading...' : '🖼 Upload Image'}
         </Button>
         <Button variant="secondary" onClick={handleYoutubeInsert}>
           ▶ Insert YouTube video

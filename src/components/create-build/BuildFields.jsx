@@ -32,7 +32,7 @@ export function BuildFields({ register, errors }) {
           <select
             className={styles.select}
             id="build-job-class"
-            {...register('jobClass', { required: 'Requerido' })}
+            {...register('jobClass', { required: 'Required' })}
           >
             <option value="">-- Select --</option>
             {JOB_CLASSES.map((jobClass) => (
@@ -47,7 +47,7 @@ export function BuildFields({ register, errors }) {
           <select
             className={styles.select}
             id="build-type"
-            {...register('buildType', { required: 'Requerido' })}
+            {...register('buildType', { required: 'Required' })}
           >
             <option value="">-- Select --</option>
             {BUILD_TYPES.map(({ value, label }) => (

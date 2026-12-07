@@ -39,7 +39,7 @@ export function CreateBuildForm() {
         message:
           error instanceof Error
             ? error.message
-            : 'Ocurrio un error el publicar la build',
+            : 'Could not publish the build.',
       })
     }
   };

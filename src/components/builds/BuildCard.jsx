@@ -10,9 +10,8 @@ const formatTag = (value) => {
     .replace(/\b\w/g, (char) => char.toUpperCase())}`;
 };
 
-export function BuildCard({ build }) {
+export function BuildCard({ build, onVote }) {
   const [hasVoted, setHasVoted] = useState(false);
-  const [votesCount, setVotesCount] = useState(build.votes ?? 0);
   const [isVoting, setIsVoting] = useState(false);
   const [voteError, setVoteError] = useState('');
   const voteInFlight = useRef(false);
@@ -26,10 +25,10 @@ export function BuildCard({ build }) {
 
     try {
       await voteBuild(build.id);
-      setVotesCount((count) => count + 1);
+      onVote?.();
       setHasVoted(true);
     } catch (error) {
-      setVoteError(error instanceof Error ? error.message : 'No se pudo registrar el voto.');
+      setVoteError(error instanceof Error ? error.message : 'Could not submit the vote.');
     } finally {
       voteInFlight.current = false;
       setIsVoting(false);
@@ -55,12 +54,12 @@ export function BuildCard({ build }) {
           variant="secondary"
           onClick={handleVoteClick}
           disabled={isVoting || hasVoted}
-          aria-label={hasVoted ? 'Voto registrado' : 'Votar esta build'}
+          aria-label={hasVoted ? 'Vote submitted' : 'Vote for this build'}
           aria-busy={isVoting}
           className={hasVoted ? styles.votedActive : undefined}
         >
           <span>▲</span>
-          <span aria-live="polite">{isVoting ? 'Voting...' : `${votesCount} Votes`}</span>
+          <span aria-live="polite">{isVoting ? 'Voting...' : `${build.votes ?? 0} Votes`}</span>
         </Button>
 
         <Button variant="secondary" className={styles.cardLink} to={`/build/${build.id}`}>
