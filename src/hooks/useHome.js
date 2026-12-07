@@ -5,7 +5,8 @@ export function useHome() {
   const [request, setRequest] = useState({ page: 0 });
   const [result, setResult] = useState(null);
   const isLoading = result?.request !== request;
-  const page = result?.data ?? null;
+  const data = result?.data ?? null;
+  const page = data?.page;
   const error = isLoading ? null : result?.error;
 
   useEffect(() => {
@@ -14,7 +15,7 @@ export function useHome() {
     async function loadPage() {
       try {
         let data = await getAllBuildCharacter(request.page, controller.signal);
-        const lastPage = Math.max(0, data.totalPages - 1);
+        const lastPage = Math.max(0, data.page.totalPages - 1);
         if (request.page > lastPage && !controller.signal.aborted) {
           data = await getAllBuildCharacter(lastPage, controller.signal);
         }
@@ -44,5 +45,5 @@ export function useHome() {
     }));
   }
 
-  return { page, error, isLoading, goToPage, reload };
+  return { data, error, isLoading, goToPage, reload };
 }

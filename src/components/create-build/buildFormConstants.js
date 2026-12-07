@@ -21,6 +21,12 @@ export const JOB_CLASSES = [
   'Biochemist',
 ];
 
+export const LANGUAGE = [
+  'English',
+  'Portuguese',
+  'Spanish'
+]
+
 export const BUILD_TYPES = [
   { value: 'PVE', label: 'PvE (MVP)' },
   { value: 'PVP', label: 'PvP (Player vs Player)' },

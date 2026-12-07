@@ -1,4 +1,4 @@
-import { BUILD_TYPES, JOB_CLASSES } from './buildFormConstants';
+import { BUILD_TYPES, JOB_CLASSES,LANGUAGE } from './buildFormConstants';
 import styles from '../CreateBuildForm.module.css';
 
 export function BuildFields({ register, errors }) {
@@ -55,6 +55,20 @@ export function BuildFields({ register, errors }) {
             ))}
           </select>
           {errors.buildType && <span className={styles.errorText}>{errors.buildType.message}</span>}
+        </div>
+        <div className={styles.formGroup}>
+          <label className={styles.label} htmlFor="build-language">Language:</label>
+          <select
+            className={styles.select}
+            id="build-language"
+            {...register('language', { required: 'Required' })}
+          >
+            <option value="">-- Select --</option>
+            {LANGUAGE.map((language) => (
+              <option key={language} value={language}>{language}</option>
+            ))}
+          </select>
+          {errors.language && <span className={styles.errorText}>{errors.language.message}</span>}
         </div>
       </div>
     </>

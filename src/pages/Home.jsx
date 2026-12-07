@@ -7,11 +7,14 @@ import { useHome } from '../hooks/useHome';
 import styles from './Home.module.css';
 
 export function Home() {
-  const { page, error, isLoading, goToPage, reload } = useHome();
+  const { data, error, isLoading, goToPage, reload } = useHome();
   const [selectedClass, setSelectedClass] = useState('all');
   const [selectedType, setSelectedType] = useState('all');
 
-  const builds = page?.content.filter((build) =>
+  const { number = 0, totalPages = 0, totalElements = 0 } = data?.page ?? {};
+  const hasPrevious = number > 0;
+  const hasNext = number + 1 < totalPages;
+  const builds = data?.content.filter((build) =>
     (selectedClass === 'all' || build.jobClass === selectedClass) &&
     (selectedType === 'all' || build.buildType === selectedType),
   ) ?? [];
@@ -20,7 +23,7 @@ export function Home() {
     <main className={styles['home-container']}>
       <Banner />
 
-      {page?.totalElements > 0 && (
+      {totalElements > 0 && (
         <>
           <p>Filter builds on this page only</p>
           <ClassFilter
@@ -44,30 +47,30 @@ export function Home() {
         {builds.map((build) => (
           <BuildCard key={build.id} build={build} onVote={reload} />
         ))}
-        {!isLoading && page && builds.length === 0 && (
+        {!isLoading && data && builds.length === 0 && (
           <p className={styles['empty-state']}>
-            {page.totalElements === 0
+            {totalElements === 0
               ? 'No builds have been published yet.'
               : 'No builds on this page match your filters.'}
           </p>
         )}
       </section>
 
-      {page?.totalPages > 0 && (
+      {totalPages > 0 && totalElements > 0 && (
         <nav className={styles.pagination} aria-label="Build pagination">
-          <Button variant="secondary" disabled={isLoading || page.first} onClick={() => goToPage(0)}>
+          <Button variant="secondary" disabled={isLoading || !hasPrevious} onClick={() => goToPage(0)}>
             First
           </Button>
-          <Button variant="secondary" disabled={isLoading || page.first} onClick={() => goToPage(page.number - 1)}>
+          <Button variant="secondary" disabled={isLoading || !hasPrevious} onClick={() => goToPage(number - 1)}>
             Previous
           </Button>
           <span className={styles['pagination-info']}>
-            Page {page.number + 1} of {page.totalPages} · {page.totalElements} builds
+            Page {number + 1} of {totalPages} · {totalElements} builds
           </span>
-          <Button variant="secondary" disabled={isLoading || page.last} onClick={() => goToPage(page.number + 1)}>
+          <Button variant="secondary" disabled={isLoading || !hasNext} onClick={() => goToPage(number + 1)}>
             Next
           </Button>
-          <Button variant="secondary" disabled={isLoading || page.last} onClick={() => goToPage(page.totalPages - 1)}>
+          <Button variant="secondary" disabled={isLoading || !hasNext} onClick={() => goToPage(totalPages - 1)}>
             Last
           </Button>
         </nav>

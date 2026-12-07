@@ -1,5 +1,10 @@
 import { ENDPOINTS } from '../config/apiConfig';
 
+/**
+ * @template T
+ * @typedef {{content: T[], page: {size: number, number: number, totalElements: number, totalPages: number}}} PaginatedResponse
+ */
+
 export async function getAllBuildCharacter(page = 0, signal) {
   const response = await fetch(ENDPOINTS.builds.getAll(page), { signal });
 
@@ -8,15 +13,16 @@ export async function getAllBuildCharacter(page = 0, signal) {
   }
 
   const data = await response.json();
+  const metadata = data?.page;
   if (
     !Array.isArray(data?.content) ||
-    !['number', 'size', 'totalElements', 'totalPages', 'numberOfElements'].every(
-      (key) => Number.isInteger(data[key]) && data[key] >= 0,
-    ) ||
-    !['first', 'last', 'empty'].every((key) => typeof data[key] === 'boolean')
+    !metadata ||
+    !['number', 'size', 'totalElements', 'totalPages'].every(
+      (key) => Number.isInteger(metadata[key]) && metadata[key] >= 0,
+    )
   ) {
     throw new Error('The API returned an unexpected pagination format.');
   }
 
-  return data;
+  return /** @type {PaginatedResponse<object>} */ (data);
 }

@@ -28,6 +28,7 @@ export function CreateBuildForm() {
         author: formData.author,
         jobClass: formData.jobClass,
         buildType: formData.buildType,
+        language: formData.language,
         content: sanitizeBuildContent(formData.content),
       }
       await createBuild(buildData);
