@@ -3,6 +3,8 @@ export const BUILD_FORM_DEFAULT_VALUES = {
   author: '',
   jobClass: '',
   buildType: '',
+  server: '',
+  isVideo: false,
   content: '',
 };
 
@@ -19,13 +21,28 @@ export const JOB_CLASSES = [
   'Professor',
   'Mastersmith',
   'Biochemist',
+  'Summoner',
+  'Rebellion'
 ];
 
-export const LANGUAGE = [
-  'English',
-  'Portuguese',
-  'Spanish'
-]
+export const LANGUAGE_CODES = { English: 'en', Portuguese: 'pt', Spanish: 'es' };
+export const LANGUAGE = Object.keys(LANGUAGE_CODES);
+
+export function getLanguageLabel(language) {
+  const name = language?.trim();
+  return LANGUAGE.find(label => LANGUAGE_CODES[label] === name?.toLowerCase()) ?? name;
+}
+
+export const SERVERS = [
+  { value: 'asia', label: 'Asia' },
+  { value: 'america', label: 'America' },
+  { value: 'unknow', label: 'Unknown' },
+];
+
+export function getServerLabel(server) {
+  const name = server?.trim();
+  return SERVERS.find(({ value }) => value === name?.toLowerCase())?.label ?? name;
+}
 
 export const BUILD_TYPES = [
   { value: 'PVE', label: 'PvE (MVP)' },

@@ -6,13 +6,15 @@ import { Banner } from '../components/layouts/Banner';
 import { useHome } from '../hooks/useHome';
 import styles from './Home.module.css';
 
-const languageCodes = { English: 'en', Portuguese: 'pt', Spanish: 'es' };
+import { LANGUAGE_CODES } from '../components/create-build/buildFormConstants';
 
 export function Home() {
   const { data, error, isLoading, goToPage, reload } = useHome();
   const [selectedClass, setSelectedClass] = useState('all');
   const [selectedType, setSelectedType] = useState('all');
   const [selectedLanguage, setSelectedLanguage] = useState('all');
+  const [selectedServer, setSelectedServer] = useState('all');
+  const [selectedVideo, setSelectedVideo] = useState('all');
 
   const { number = 0, totalPages = 0, totalElements = 0 } = data?.page ?? {};
   const hasPrevious = number > 0;
@@ -20,9 +22,11 @@ export function Home() {
   const builds = data?.content.filter((build) =>
     (selectedClass === 'all' || build.jobClass === selectedClass) &&
     (selectedType === 'all' || build.buildType === selectedType) &&
+    (selectedServer === 'all' || build.server?.toLowerCase() === selectedServer) &&
+    (selectedVideo === 'all' || build.isVideo === selectedVideo) &&
     (selectedLanguage === 'all' ||
       build.language === selectedLanguage ||
-      build.language === languageCodes[selectedLanguage]),
+      build.language === LANGUAGE_CODES[selectedLanguage]),
   ) ?? [];
 
   return (
@@ -39,6 +43,10 @@ export function Home() {
             onTypeChange={setSelectedType}
             selectedLanguage={selectedLanguage}
             onLanguageChange={setSelectedLanguage}
+            selectedServer={selectedServer}
+            onServerChange={setSelectedServer}
+            selectedVideo={selectedVideo}
+            onVideoChange={setSelectedVideo}
           />
         </>
       )}

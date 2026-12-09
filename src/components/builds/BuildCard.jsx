@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Button } from '../ui/Button';
+import { getServerLabel } from '../create-build/buildFormConstants';
 import { voteBuild } from '../../service/buildService';
 import styles from './BuildCard.module.css';
 
@@ -15,6 +16,7 @@ export function BuildCard({ build, onVote }) {
   const [isVoting, setIsVoting] = useState(false);
   const [voteError, setVoteError] = useState('');
   const voteInFlight = useRef(false);
+  const serverLabel = getServerLabel(build.server);
 
   const handleVoteClick = async () => {
     if (hasVoted || voteInFlight.current) return;
@@ -41,6 +43,8 @@ export function BuildCard({ build, onVote }) {
         <div className={styles.cardTags}>
           <span className={styles.cardTag}>{formatTag(build.jobClass)}</span>
           <span className={styles.cardTag}>{formatTag(build.buildType)}</span>
+          {serverLabel && <span className={styles.badge}>Server: {serverLabel}</span>}
+          {build.isVideo === true && <span className={styles.badge}>Video-only guide</span>}
         </div>
         <span className={styles.cardDate}>{build.createdAt}</span>
       </div>

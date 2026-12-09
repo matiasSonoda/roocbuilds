@@ -29,6 +29,8 @@ export function CreateBuildForm() {
         jobClass: formData.jobClass,
         buildType: formData.buildType,
         language: formData.language,
+        server: formData.server,
+        isVideo: formData.isVideo,
         content: sanitizeBuildContent(formData.content),
       }
       await createBuild(buildData);

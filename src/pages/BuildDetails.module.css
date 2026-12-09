@@ -20,7 +20,7 @@
 .headerWrapper{
     display: flex;
     flex-direction: column;
-    background-color: var(--surface);
+    background-color: var(--secondary-soft);
     width: 100%;
     padding: 1.5rem;
     box-sizing: border-box;

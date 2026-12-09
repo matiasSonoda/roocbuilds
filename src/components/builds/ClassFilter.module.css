@@ -1,9 +1,11 @@
 .filterContainer {
-    display: flex;
-    justify-content: flex-start;
-    gap: 20px;
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: clamp(4px, 1vw, 12px);
     width: 100%;
-    padding: 15px;
+    padding: clamp(4px, 1vw, 12px);
     background-color: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 8px;
@@ -14,13 +16,14 @@
 /* Contenedor relativo para posicionar el menú flotante debajo */
 .dropdownWrapper {
     position: relative;
-    display: inline-block;
-    min-width: 220px;
+    min-width: 0;
 }
 
 /* El botón principal que muestra "Clase" arriba y el valor abajo */
 .dropdownWrapper .dropdownButton {
     width: 100%;
+    height: 100%;
+    padding-inline: clamp(3px, 1vw, 12px);
     justify-content: space-between;
     text-align: left;
 }
@@ -29,6 +32,7 @@
 .buttonTextContent {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     gap: 2px;
 }
 
@@ -53,7 +57,6 @@
     font-size: 0.75rem;
     color: var(--muted);
     transition: transform 0.2s ease;
-    margin-left: 10px;
 }
 
 .arrowOpen {
@@ -66,7 +69,6 @@
     top: calc(100% + 6px);
     left: 0;
     width: 100%;
-    min-width: 240px;
     background-color: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 8px;
@@ -105,15 +107,19 @@
     color: var(--text);
     font-weight: 600;
 }
-@media (max-width: 768px) {
-    .filterContainer {
-        flex-direction: column; /* Los filtros se ponen uno debajo del otro */
-        gap: 12px;
-        padding: 12px;
+@media (max-width: 600px) {
+    .dropdownWrapper {
+        position: static;
     }
 
-    .dropdownWrapper {
-        width: 100%; /* Cada botón de filtro ocupa todo el ancho de la pantalla */
-        min-width: 100%;
+    .buttonCategory,
+    .buttonValue {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .arrow {
+        display: none;
     }
 }

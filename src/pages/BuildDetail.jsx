@@ -2,7 +2,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { sanitizeBuildContent } from '../components/create-build/buildFormUtils';
 import styles from './BuildDetails.module.css';
-import { ENDPOINTS } from '../config/apiConfig';
+import { getLanguageLabel, getServerLabel } from '../components/create-build/buildFormConstants';
 import { useBuild } from '../hooks/useBuild.js';
 import { PATHS } from '../config/routes';
 
@@ -21,6 +21,8 @@ export function BuildDetail() {
   }
 
   const cleanHTML = sanitizeBuildContent(buildDetails.content);
+  const server = getServerLabel(buildDetails.server);
+  const language = getLanguageLabel(buildDetails.language);
 
   return (
     <div className={styles.detailPage}>
@@ -36,6 +38,8 @@ export function BuildDetail() {
             <div className={styles.metaRow}>
             <span className={styles.metaData}><strong>Class:</strong> <span>{buildDetails.jobClass}</span></span>
             <span className={styles.metaData}><strong>Type:</strong> <span>{buildDetails.buildType}</span></span>
+            {server && <span className={styles.metaData}><strong>Server:</strong> {server}</span>}
+            {language && <span className={styles.metaData}><strong>Language:</strong> {language}</span>}
             </div>
             <div className={styles.metaRow}>
             <span className={styles.metaData}><strong>Author:</strong> {buildDetails.author}</span>

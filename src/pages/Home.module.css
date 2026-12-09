@@ -43,6 +43,27 @@
     font-weight: 600;
 }
 
+@media (max-width: 640px) {
+    .pagination {
+        display: grid;
+        grid-template-columns: repeat(4, auto);
+        gap: 0.5rem 0.25rem;
+    }
+
+    .pagination > button {
+        padding: 0.35rem 0.5rem;
+        font-size: 0.8125rem;
+        white-space: nowrap;
+    }
+
+    .pagination-info {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+}
+
 .home-title {
     font-family: 'Outfit', sans-serif;
     font-weight: 900; /* Grosor máximo para que quede bien pesado */

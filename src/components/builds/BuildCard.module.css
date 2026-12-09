@@ -36,6 +36,15 @@
   text-transform: uppercase;
 }
 
+.badge {
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--secondary-soft);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 .cardDate {
   font-size: 0.72rem;
   color: var(--muted);

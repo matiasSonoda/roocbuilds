@@ -1,4 +1,4 @@
-import { BUILD_TYPES, JOB_CLASSES,LANGUAGE } from './buildFormConstants';
+import { BUILD_TYPES, JOB_CLASSES, LANGUAGE, SERVERS } from './buildFormConstants';
 import styles from '../CreateBuildForm.module.css';
 
 export function BuildFields({ register, errors }) {
@@ -70,7 +70,24 @@ export function BuildFields({ register, errors }) {
           </select>
           {errors.language && <span className={styles.errorText}>{errors.language.message}</span>}
         </div>
+        <div className={styles.formGroup}>
+          <label className={styles.label} htmlFor="build-server">Server:</label>
+          <select
+            className={styles.select}
+            id="build-server"
+            {...register('server', { required: 'Required' })}
+          >
+            <option value="">-- Select --</option>
+            {SERVERS.map(({ value, label }) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+          {errors.server && <span className={styles.errorText}>{errors.server.message}</span>}
+        </div>
       </div>
+      <label className={styles.label}>
+        <input type="checkbox" {...register('isVideo')} /> Video-only guide
+      </label>
     </>
   );
 }
