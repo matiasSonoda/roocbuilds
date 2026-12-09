@@ -16,7 +16,9 @@ const classes = [
   { value: 'Champion', label: 'Champion' },
   { value: 'High Wizzard', label: 'High Wizzard' },
   { value: 'Professor', label: 'Professor' },
-  { value: 'Biochemist', label: 'Biochemist' }
+  { value: 'Biochemist', label: 'Biochemist' },
+  { value: 'Summoner', label: 'Summoner'},
+  { value: 'Rebellion', label: 'Rebellion'}
 ];
 
 const types = [{ value: 'all', label: 'All Types' }, ...BUILD_TYPES];

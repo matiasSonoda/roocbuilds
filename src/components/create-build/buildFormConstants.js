@@ -11,6 +11,7 @@ export const BUILD_FORM_DEFAULT_VALUES = {
 export const JOB_CLASSES = [
   'Lord Knight',
   'Paladin',
+  'Sniper',
   'Minstrel',
   'Gypsy',
   'Assasin Cross',
