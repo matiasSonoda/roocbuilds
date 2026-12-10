@@ -4,21 +4,22 @@ import { BUILD_TYPES, LANGUAGE, SERVERS } from '../create-build/buildFormConstan
 import styles from './ClassFilter.module.css';
 
 const classes = [
-  { value: 'all', label: 'All Class' },
-  { value: 'Lord Knight', label: 'Lord Knight' },
-  { value: 'Paladin', label: 'Paladin' },
-  { value: 'Sniper', label: 'Sniper' },
-  { value: 'Minstrel', label: 'Minstrel' },
-  { value: 'Gypsy', label: 'Gypsy' },
-  { value: 'Assasin Cross', label: 'Assasin Cross' },
-  { value: 'Stalker', label: 'Stalker' },
-  { value: 'High Priest', label: 'High Priest' },
-  { value: 'Champion', label: 'Champion' },
-  { value: 'High Wizzard', label: 'High Wizzard' },
-  { value: 'Professor', label: 'Professor' },
-  { value: 'Biochemist', label: 'Biochemist' },
-  { value: 'Summoner', label: 'Summoner'},
-  { value: 'Rebellion', label: 'Rebellion'}
+  { value: 'all', label: 'All Classes' },
+  { value: 'LORD_KNIGHT', label: 'Lord Knight' },
+  { value: 'PALADIN', label: 'Paladin' },
+  { value: 'SNIPER', label: 'Sniper' },
+  { value: 'MINSTREL', label: 'Minstrel' },
+  { value: 'GYPSY', label: 'Gypsy' },
+  { value: 'ASSASIN_CROSS', label: 'Assasin Cross' },
+  { value: 'STALKER', label: 'Stalker' },
+  { value: 'HIGH_PRIEST', label: 'High Priest' },
+  { value: 'CHAMPION', label: 'Champion' },
+  { value: 'HIGH_WIZZARD', label: 'High Wizzard' },
+  { value: 'PROFESSOR', label: 'Professor' },
+  { value: 'MASTERSMITH', label: 'Mastersmith' },
+  { value: 'BIOCHEMIST', label: 'Biochemist' },
+  { value: 'SUMMONER', label: 'Summoner' },
+  { value: 'REBELLION', label: 'Rebellion' },
 ];
 
 const types = [{ value: 'all', label: 'All Types' }, ...BUILD_TYPES];
@@ -82,18 +83,14 @@ function FilterDropdown({ label, options, value, onChange }) {
   );
 }
 
-export function ClassFilter({
-  selectedClass, onClassChange, selectedType, onTypeChange,
-  selectedLanguage, onLanguageChange, selectedServer, onServerChange,
-  selectedVideo, onVideoChange,
-}) {
+export function ClassFilter({ filters, onChange }) {
   return (
     <section className={styles.filterContainer}>
-      <FilterDropdown label="Job Class" options={classes} value={selectedClass} onChange={onClassChange} />
-      <FilterDropdown label="Type" options={types} value={selectedType} onChange={onTypeChange} />
-      <FilterDropdown label="Language" options={languages} value={selectedLanguage} onChange={onLanguageChange} />
-      <FilterDropdown label="Server" options={servers} value={selectedServer} onChange={onServerChange} />
-      <FilterDropdown label="Guide format" options={formats} value={selectedVideo} onChange={onVideoChange} />
+      <FilterDropdown label="Job Class" options={classes} value={filters.jobClass ?? 'all'} onChange={(value) => onChange('jobClass', value)} />
+      <FilterDropdown label="Type" options={types} value={filters.buildType ?? 'all'} onChange={(value) => onChange('buildType', value)} />
+      <FilterDropdown label="Language" options={languages} value={filters.language ?? 'all'} onChange={(value) => onChange('language', value)} />
+      <FilterDropdown label="Server" options={servers} value={filters.server ?? 'all'} onChange={(value) => onChange('server', value)} />
+      <FilterDropdown label="Guide format" options={formats} value={filters.isVideo ?? 'all'} onChange={(value) => onChange('isVideo', value)} />
     </section>
   );
 }

@@ -5,8 +5,8 @@ import { ENDPOINTS } from '../config/apiConfig';
  * @typedef {{content: T[], page: {size: number, number: number, totalElements: number, totalPages: number}}} PaginatedResponse
  */
 
-export async function getAllBuildCharacter(page = 0, signal) {
-  const response = await fetch(ENDPOINTS.builds.getAll(page), { signal });
+export async function getAllBuildCharacter(page = 0, filters = {}, signal) {
+  const response = await fetch(ENDPOINTS.builds.getAll(page, filters), { signal });
 
   if (!response.ok) {
     throw new Error(`Could not load builds (HTTP ${response.status}).`);

@@ -37,7 +37,7 @@ export function BuildEditor({ onContentChange }) {
 
   return (
     <section className={styles.editorContainer}>
-      <div><h1>Build Guide</h1></div>
+      <div><h1>Build Guide</h1></div> 
       <EditorMenuBar editor={editor} />
       <div className={styles.editorWrapper}>
         <EditorContent className={styles.editorArea} editor={editor} />

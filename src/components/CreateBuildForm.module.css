@@ -57,6 +57,38 @@ label, input, textarea, select {
 	font-weight: 600;
 }
 
+.videoOption {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 0.875rem;
+	padding: 1rem;
+	border: 1px solid var(--accent);
+	border-inline-start-width: 0.35rem;
+	border-radius: 8px;
+	background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+	color: var(--text);
+	cursor: pointer;
+}
+
+.videoOption input {
+	width: 1.5rem;
+	height: 1.5rem;
+	accent-color: var(--accent-ink);
+	cursor: pointer;
+}
+
+.videoOption:has(input:checked) {
+	border-color: var(--accent-ink);
+	background: color-mix(in srgb, var(--accent) 25%, var(--surface));
+}
+
+.videoHint {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.875rem;
+}
+
 .input,
 .select,
 .menuSelect {

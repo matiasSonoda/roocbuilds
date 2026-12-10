@@ -85,8 +85,19 @@ export function BuildFields({ register, errors }) {
           {errors.server && <span className={styles.errorText}>{errors.server.message}</span>}
         </div>
       </div>
-      <label className={styles.label}>
-        <input type="checkbox" {...register('isVideo')} /> Video-only guide
+      <label className={styles.videoOption}>
+        <input
+          type="checkbox"
+          aria-labelledby="video-option-title"
+          aria-describedby="video-option-hint"
+          {...register('isVideo')}
+        />
+        <span>
+          <strong id="video-option-title">Video-only guide</strong>
+          <span id="video-option-hint" className={styles.videoHint}>
+            Check this if your video contains the entire guide.
+          </span>
+        </span>
       </label>
     </>
   );
